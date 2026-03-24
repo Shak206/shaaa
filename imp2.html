@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Babi 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #ffccdd;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+  }
+  #question, #message {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+  button {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  #yes {
+    background-color: #ff99cc;
+  }
+  #no {
+    background-color: #ff6699;
+  }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear forwards;
+  }
+  @keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-600px); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<div id="question"></div>
+<div id="buttons" style="display:none;">
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+</div>
+<div id="message"></div>
+
+<script>
+let noClicks = 0;
+let yesSize = 18;
+let noSize = 18;
+
+// Typing animation for question
+const questionText = "Babi... will you be my Valentine? 💕";
+const questionDiv = document.getElementById('question');
+let i = 0;
+
+function typeQuestion() {
+  if (i < questionText.length) {
+    questionDiv.textContent += questionText[i];
+    i++;
+    setTimeout(typeQuestion, 50);
+  } else {
+    document.getElementById('buttons').style.display = 'block';
+  }
+}
+typeQuestion();
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = 12 + Math.random() * 20 + 'px';
+  heart.textContent = '💖';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 300);
+
+// Button logic
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('buttons').style.display = 'none';
+  document.getElementById('question').style.display = 'none';
+  showMessage("Babi... 💖\n\nI didn't make this just for fun.\nI made it because you truly mean a lot to me.\n\nI really love you 🥺💕");
+});
+
+document.getElementById('no').addEventListener('click', () => {
+  noClicks++;
+  
+  // Increase yes, decrease no
+  yesSize = yesSize * 1.5;
+  noSize = Math.max(8, noSize * 0.5);
+  document.getElementById('yes').style.fontSize = yesSize + 'px';
+  document.getElementById('no').style.fontSize = noSize + 'px';
+  
+  if (noClicks >= 3) {
+    document.getElementById('buttons').style.display = 'none';
+    document.getElementById('question').style.display = 'none';
+    showMessage("Oh... 😔\n\nThat hurts more than I expected.\nBut still...\nI’ll always care about you 💔");
+  }
+});
+
+function showMessage(text) {
+  const messageDiv = document.getElementById('message');
+  let idx = 0;
+  messageDiv.textContent = '';
+  function typeMessage() {
+    if (idx < text.length) {
+      messageDiv.textContent += text[idx];
+      idx++;
+      setTimeout(typeMessage, 40);
+    }
+  }
+  typeMessage();
+}
+</script>
+
+</body>
+</html>
